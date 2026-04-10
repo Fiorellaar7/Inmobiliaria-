@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Vivienda Ideal | Inmuebles en Lima Metropolitana</title>
+    <meta name="description" content="Encuentra la vivienda ideal para ti en Lima Metropolitana. Departamentos, casas y proyectos nuevos según tus necesidades y presupuesto.">
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --primary-color: #C97B63;     /* Terracota suave */
+            --secondary-color: #F4EDE4;   /* Arena clara */
+            --bg-light: #FFFDF9;          /* Blanco cálido */
+            --text-main: #6B625D;         /* Gris topo */
+            --accent-color: #8FA68E;      /* Verde oliva suave */
+            --text-dark: #3a3330;         /* Para títulos más oscuros */
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Utilidades */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-alt {
+            background-color: var(--secondary-color);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            color: var(--text-main);
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-family: var(--font-body);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(201, 123, 99, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #b36852;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 123, 99, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 100px;
+            background-color: var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(143, 166, 142, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .hero-badge i {
+            font-size: 2.5rem;
+        }
+
+        /* Propuesta de valor */
+        .value-prop {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Categorías */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.05);
+        }
+
+        .category-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-content p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .category-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: auto;
+        }
+
+        .category-link i {
+            transition: var(--transition);
+        }
+
+        .category-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Cómo funciona */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .step-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            margin: 0 auto 1.5rem auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-item h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Beneficios */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Contacto */
+        .contact-section {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 24px;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: -100px; /* Para superponer el footer */
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(201, 123, 99, 0.2);
+        }
+
+        .contact-text h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-text p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+        
+        .contact-features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .contact-features i {
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(201, 123, 99, 0.1);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236B625D' viewBox='0 0 256 256'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .form-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        .form-message.success {
+            display: block;
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .form-message.error {
+            display: block;
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 160px 0 50px; /* Padding extra arrriba por la superposición de form */
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .footer-contact li {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .footer-contact i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            .hero-image {
+                height: 400px;
+                order: -1;
+            }
+            .contact-section {
+                grid-template-columns: 1fr;
+                padding: 3rem 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                gap: 1.5rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links .btn {
+                display: inline-block;
+                width: max-content;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero {
+                padding: 120px 0 60px;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-badge {
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                padding: 15px;
+            }
+            .steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .step-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <i class="ph ph-house-line"></i>
+                Tu Vivienda Ideal
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#propiedades">Propiedades</a></li>
+                <li><a href="#como-funciona">Cómo funciona</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#contacto" class="btn btn-primary" style="color: white;">Encuentra tu hogar</a></li>
+            </ul>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Encuentra la vivienda ideal para ti en Lima Metropolitana</h1>
+                <p>Explora alternativas de viviendas según tus necesidades, ubicación y presupuesto. Te acompañamos en cada paso con seguridad y confianza.</p>
+                <div class="hero-buttons">
+                    <a href="#propiedades" class="btn btn-primary">Ver opciones</a>
+                    <a href="#contacto" class="btn btn-secondary">Solicitar asesoría</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Familia feliz en su nueva casa moderna">
+                <div class="hero-badge">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <div>
+                        <h4 style="color: white; margin-bottom: 2px;">+500 Familias</h4>
+                        <p style="font-size: 0.85rem; margin: 0; color: rgba(255,255,255,0.9);">Encontraron su hogar con nosotros</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valor Propuesta -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">¿Por qué elegir Tu Vivienda Ideal?</h2>
+                <p class="section-subtitle">Brindamos una experiencia simple y confiable para que tomes la mejor decisión de inversión.</p>
+            </div>
+            
+            <div class="value-prop">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="ph ph-map-pin"></i>
+                    </div>
+                    <h3>Opciones por toda Lima</h3>
+                    <p>Contamos con alternativas en los mejores distritos de Lima Metropolitana, asegurando conectividad y desarrollo.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="ph ph-handshake"></i>
+                    </div>
+                    <h3>Acompañamiento integral</h3>
+                    <p>Nuestros asesores te guiarán desde la primera visita hasta la firma final del crédito o hipoteca.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="ph ph-shield-check"></i>
+                    </div>
+                    <h3>Experiencia confiable</h3>
+                    <p>Filtramos meticulosamente cada propiedad para garantizar seguridad legal y estructural.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="section section-alt" id="propiedades">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Descubre tu próximo hogar</h2>
+                <p class="section-subtitle">Categorías pensadas en tu estilo de vida y necesidades actuales.</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Departamentos modernos">
+                    </div>
+                    <div class="category-content">
+                        <h3>Departamentos</h3>
+                        <p>Espacios modernos y funcionales, ideales para independizarse o vivir en pareja cerca al trabajo.</p>
+                        <a href="#contacto" class="category-link">Ver más <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Casas familiares">
+                    </div>
+                    <div class="category-content">
+                        <h3>Casas Familiares</h3>
+                        <p>Amplitud, jardines y comodidad para ver crecer a tu familia en entornos seguros.</p>
+                        <a href="#contacto" class="category-link">Ver más <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1503174971373-b1f69850bded?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Proyectos nuevos">
+                    </div>
+                    <div class="category-content">
+                        <h3>Proyectos en Preventa</h3>
+                        <p>Excelente oportunidad de inversión accediendo a precios más atractivos en etapa de planos o construcción.</p>
+                        <a href="#contacto" class="category-link">Ver más <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Opciones por distrito">
+                    </div>
+                    <div class="category-content">
+                        <h3>Por distritos exclusivos</h3>
+                        <p>Encuentra opciones prime en Miraflores, San Isidro, Surco, San Borja y más.</p>
+                        <a href="#contacto" class="category-link">Ver más <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section class="section" id="como-funciona">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">¿Cómo encontrar tu vivienda?</h2>
+                <p class="section-subtitle">Un proceso ágil, transparente y diseñado para facilitarte la vida.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Explora Opciones</h3>
+                    <p>Revisa nuestro catálogo constantemente actualizado con los mejores inmuebles.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Filtra y Elige</h3>
+                    <p>Ajusta tu búsqueda por distrito, cantidad de habitaciones y presupuesto estimado.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Solicita Información</h3>
+                    <p>Contáctanos y agenda visitas a las propiedades que más te hayan gustado.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h3>Firma y Disfruta</h3>
+                    <p>Te apoyamos con el papeleo legal y crédito hipotecario para asegurar tus llaves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios (Iconos) -->
+    <section class="section section-alt" id="beneficios">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </div>
+                    <h4>Búsqueda Sencilla</h4>
+                    <p>Filtros optimizados y fotos reales.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="ph ph-buildings"></i>
+                    </div>
+                    <h4>Múltiples Alternativas</h4>
+                    <p>Amplio portafolio para cada bolsillo.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="ph ph-map-trifold"></i>
+                    </div>
+                    <h4>Enfoque Lima</h4>
+                    <p>Expertos en Lima Metropolitana.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="ph ph-info"></i>
+                    </div>
+                    <h4>Información Clara</h4>
+                    <p>Sin costos ocultos ni letras pequeñas.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="ph ph-user-circle"></i>
+                    </div>
+                    <h4>Acompañamiento Personalizado</h4>
+                    <p>Un agente dedicado para tu caso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto / Supabase Form -->
+    <section class="section" id="contacto" style="padding-bottom: 0;">
+        <div class="container">
+            <div class="contact-section">
+                <div class="contact-text">
+                    <h2>Da el primer paso hacia tu nuevo hogar</h2>
+                    <p>Déjanos tus datos y un agente especializado se comunicará contigo para ayudarte a encontrar la mejor opción de vivienda.</p>
+                    
+                    <ul class="contact-features">
+                        <li><i class="ph-fill ph-clock"></i> Respuesta en menos de 2h laborables</li>
+                        <li><i class="ph-fill ph-currency-circle-dollar"></i> Asesoría de viabilidad de crédito gratis</li>
+                        <li><i class="ph-fill ph-calendar-check"></i> Agendamiento de visitas sin compromiso</li>
+                    </ul>
+                </div>
+                
+                <div class="form-container">
+                    <form id="leadForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control" required placeholder="Ej. Juan Pérez">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" class="form-control" required placeholder="tu@correo.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">Teléfono / Celular</label>
+                            <input type="tel" id="telefono" name="telefono" class="form-control" required placeholder="Ej. 999 999 999">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="distrito">Distrito de interés</label>
+                            <select id="distrito" name="distrito" class="form-control" required>
+                                <option value="" disabled selected>Selecciona un distrito</option>
+                                <option value="Miraflores">Miraflores</option>
+                                <option value="San Isidro">San Isidro</option>
+                                <option value="Surco">Santiago de Surco</option>
+                                <option value="San Borja">San Borja</option>
+                                <option value="Magdalena">Magdalena del Mar</option>
+                                <option value="San Miguel">San Miguel</option>
+                                <option value="Pueblo Libre">Pueblo Libre</option>
+                                <option value="Jesus Maria">Jesús María</option>
+                                <option value="Lince">Lince</option>
+                                <option value="La Molina">La Molina</option>
+                                <option value="Otro">Otro distrito en Lima</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="presupuesto">Presupuesto aproximado (USD)</label>
+                            <select id="presupuesto" name="presupuesto" class="form-control" required>
+                                <option value="" disabled selected>Selecciona un rango</option>
+                                <option value="Menos de $80,000">Menos de $80,000</option>
+                                <option value="$80,000 - $120,000">$80,000 - $120,000</option>
+                                <option value="$120,000 - $200,000">$120,000 - $200,000</option>
+                                <option value="$200,000 - $350,000">$200,000 - $350,000</option>
+                                <option value="Más de $350,000">Más de $350,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">¿Qué características buscas en tu vivienda?</label>
+                            <textarea id="mensaje" name="mensaje" class="form-control" placeholder="Ej. Busco departamento de 3 habitaciones con cochera..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">Enviar solicitud</button>
+                        
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">
+                        <i class="ph ph-house-line"></i>
+                        Tu Vivienda Ideal
+                    </a>
+                    <p>Transformamos el sueño de la casa propia en una realidad sencilla y segura. Expertos en el mercado inmobiliario de Lima Metropolitana.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-link"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link"><i class="ph ph-linkedin-logo"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#propiedades">Propiedades destacadas</a></li>
+                        <li><a href="#como-funciona">Cómo funciona</a></li>
+                        <li><a href="#beneficios">Beneficios</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Políticas</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Políticas de Privacidad</a></li>
+                        <li><a href="#">Libro de Reclamaciones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i class="ph ph-map-pin"></i> Av. Arequipa 1234, Lince, Lima - Perú</li>
+                        <li><i class="ph ph-envelope-simple"></i> hola@tuviviendaideal.pe</li>
+                        <li><i class="ph ph-phone"></i> +51 987 654 321</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Tu Vivienda Ideal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --------------------------------------------------------
+        // 1. Configuraciones de interactividad del UI
+        // --------------------------------------------------------
+        
+        // Menú móvil
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('ph-list');
+                icon.classList.add('ph-x');
+            } else {
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+            }
+        });
+
+        // Cerrar menú al hacer clic en un enlace (móvil)
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.remove('ph-x');
+                menuToggle.querySelector('i').classList.add('ph-list');
+            });
+        });
+
+        // Header al hacer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+                header.style.backgroundColor = 'rgba(255, 253, 249, 0.98)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+                header.style.backgroundColor = 'rgba(255, 253, 249, 0.95)';
+            }
+        });
+
+        // Actualizar año en el footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // --------------------------------------------------------
+        // 2. Integración con Supabase para el Formulario
+        // --------------------------------------------------------
+        
+        // ! IMPORTANTE: Reemplaza las siguientes credenciales !
+        const SUPABASE_URL = 'PEGAR_AQUI';
+        const SUPABASE_ANON_KEY = 'PEGAR_AQUI';
+
+        // Inicializamos el cliente si las variables no son el placeholder
+        let supabase = null;
+        if (SUPABASE_URL !== 'PEGAR_AQUI' && SUPABASE_ANON_KEY !== 'PEGAR_AQUI') {
+            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+
+        const leadForm = document.getElementById('leadForm');
+        const formMessage = document.getElementById('formMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        leadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Si Supabase no está configurado, mostramos una alerta
+            if (!supabase) {
+                alert('Modo demostración: Las credenciales de Supabase no han sido configuradas todavía. Los datos no se guardarán.');
+                return;
+            }
+
+            // Cambiar estado del botón
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            // Recolectar datos
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                telefono: document.getElementById('telefono').value,
+                distrito: document.getElementById('distrito').value,
+                presupuesto: document.getElementById('presupuesto').value,
+                mensaje: document.getElementById('mensaje').value,
+            };
+
+            try {
+                // Inserción en la tabla 'leads_vivienda'
+                const { data, error } = await supabase
+                    .from('leads_vivienda')
+                    .insert([formData]);
+
+                if (error) throw error;
+
+                // Éxito
+                formMessage.textContent = '¡Gracias! Hemos recibido tus datos y te contactaremos pronto.';
+                formMessage.className = 'form-message success';
+                leadForm.reset();
+                
+            } catch (error) {
+                console.error('Error al guardar el lead:', error);
+                formMessage.textContent = 'Hubo un error al enviar tu solicitud. Por favor intenta nuevamente o contáctanos por teléfono.';
+                formMessage.className = 'form-message error';
+            } finally {
+                // Restaurar botón
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                
+                // Ocultar mensaje después de 5 segundos
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                    formMessage.className = 'form-message';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
